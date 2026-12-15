@@ -10,15 +10,8 @@
 
 ```text
 relative-gravimeter-lab/
-├── index.html                    # 主網頁（純前端互動圖表、數位化數據表與實驗照片）
-├── images/                       # 現地實驗照片（已最佳化裁切與壓縮）
-│   ├── photo-1.jpg
-│   ├── photo-2.jpg
-│   ├── photo-3.jpg
-│   ├── photo-4.jpg
-│   └── photo-5.jpg
-├── data/
-│   └── gravity_observations.csv  # 數位化完整觀測數據表（含時間、標準差、漂移修正與 Δg）
+├── index.html                    # 主網頁（純前端互動圖表、數位化數據表與內嵌最佳化實驗照片）
+├── gravity_observations.csv      # 數位化完整觀測數據表（含時間、標準差、漂移修正與 Δg）
 └── README.md                     # 專案說明文件
 ```
 
@@ -34,17 +27,9 @@ relative-gravimeter-lab/
 
 ---
 
-## 網頁功能亮點
-
-1. **完整數位化實驗數據表（`#data`）**：無需看手寫掃描圖，直接呈現 15 站 × 5 次讀值、時間戳記、標準差、線性漂移修正與 `Δg`，並支援一鍵匯出 CSV。
-2. **多基準統計切換**：可切換「標準平均（全部讀值）」、「中位數（抗離群值）」與「排除 18m 偏高值（`.3961`）」。
-3. **此地重力互動圖表（`#gravity-map`）**：純內嵌 SVG 繪製，支援切換縱軸（`Δg` / `g_obs`）、開關 5 次單筆散點、`±1σ` 誤差棒、線性趨勢線，以及 `0–26 m` 相對重力強弱色帶。
-
----
-
 ## 如何發布為 GitHub Pages
 
-1. 將本資料夾內的所有檔案與子資料夾（`index.html`、`images/`、`data/`、`README.md`）上傳至您的 GitHub Repository 根目錄。
+1. 將 `index.html`、`gravity_observations.csv`、`README.md` 上傳至您的 GitHub Repository 根目錄。
 2. 前往 Repository 的 **Settings → Pages**。
 3. 在 **Build and deployment** 的 **Source** 選擇 `Deploy from a branch`，Branch 選 `main`（`/ (root)`）並儲存。
 4. 等待約 1–2 分鐘即可透過 GitHub Pages 網址直接瀏覽互動網頁。
