@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b3f">
+<title>相對重力儀｜實驗紀錄</title>
+<style>
+:root{--navy:#102b3f;--blue:#1d6078;--teal:#3b9b91;--ink:#20313d;--muted:#667783;--paper:#f5f7f7;--line:#dce5e7;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+header{background:linear-gradient(120deg,#102b3f,#1d6078);color:white;padding:24px max(6vw,22px) 62px}
+.top{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:14px;letter-spacing:.12em;opacity:.85}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{color:#e4f1f2;text-decoration:none;font-size:13px}.nav a:hover{color:white;text-decoration:underline}
+.hero{max-width:1120px;margin:55px auto 0}.eyebrow{color:#9edbd1;font-size:13px;letter-spacing:.16em}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.18;margin:12px 0 18px;letter-spacing:.02em}.hero p{max-width:660px;color:#d5e5e9;font-size:17px;margin:0}.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.tag{border:1px solid #7197a5;border-radius:30px;padding:5px 13px;font-size:12px;color:#e5f2f2}
+main{max-width:1120px;margin:-28px auto 0;padding:0 22px 70px}.intro{background:white;border:1px solid var(--line);border-radius:18px;padding:22px 26px;box-shadow:0 12px 30px #102b3f0b;display:grid;grid-template-columns:1.3fr 1fr;gap:22px}.intro strong{color:var(--blue)}.intro p{margin:5px 0}.metric{border-left:1px solid var(--line);padding-left:24px;display:flex;flex-direction:column;justify-content:center}.metric b{font-size:19px;color:var(--teal)}
+section{padding-top:64px;scroll-margin-top:25px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.kicker{color:var(--teal);font-size:12px;letter-spacing:.15em;font-weight:700}.section-head h2{font-size:28px;margin:3px 0 0;color:var(--navy)}.section-head p{color:var(--muted);font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:21px}.num{font-size:12px;color:var(--teal);font-weight:800;letter-spacing:.1em}.card h3{margin:6px 0 8px;font-size:17px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14px}.equipment-icon{width:40px;height:40px;border-radius:12px;background:#e7f3f1;color:var(--blue);display:grid;place-items:center;font-size:20px;margin-bottom:13px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.step{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 14px;position:relative}.step .n{width:29px;height:29px;background:var(--navy);color:white;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}.step h3{font-size:15px;margin:12px 0 5px}.step p{font-size:13px;color:var(--muted);margin:0}
+.callout{background:#e8f3f1;border-left:4px solid var(--teal);padding:18px 20px;border-radius:0 12px 12px 0;margin-top:18px;font-size:14px}
+.principle{display:grid;grid-template-columns:1fr 1fr;gap:18px}.principle .card{padding:24px}.formula{font-family:Georgia,serif;font-size:25px;color:var(--blue);background:#f0f6f6;border-radius:12px;padding:16px;text-align:center;margin:14px 0}.diagram{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0}.node{background:#eaf2f4;border:1px solid #d3e1e5;padding:10px 13px;border-radius:10px;font-size:13px;text-align:center}.arrow{color:var(--teal);font-weight:800}
+.photos{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.photo{margin:0;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;grid-column:span 2}.photo:nth-child(4),.photo:nth-child(5){grid-column:span 3}.photo img{width:100%;height:220px;object-fit:cover;display:block;background:#e7eeee}.photo figcaption{padding:13px 15px}.photo figcaption b{display:block;color:var(--navy);font-size:14px;margin-bottom:3px}.photo figcaption span{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.reflection{background:var(--navy);color:#e6f0f1;border-radius:18px;padding:30px;max-width:850px}.reflection h3{font-size:21px;color:white;margin:0 0 12px}.reflection p{margin:0 0 12px;color:#d4e2e5}.reflection p:last-child{margin:0}
+.quiz{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}.quiz h3{margin:0 0 12px}.options{display:grid;gap:9px}.options button{border:1px solid var(--line);background:#f8faf9;text-align:left;padding:11px 14px;border-radius:10px;font:inherit;cursor:pointer;color:var(--ink)}.options button:hover{border-color:var(--teal);background:#eef7f5}.options button.correct{border-color:#319879;background:#e8f5ef}.options button.wrong{border-color:#c97969;background:#fff0ed}.feedback{min-height:28px;color:var(--blue);font-size:14px;margin-top:10px}
+footer{text-align:center;color:#84939b;font-size:12px;padding:28px;border-top:1px solid var(--line)}
+@media(max-width:800px){.nav{display:none}.intro,.principle{grid-template-columns:1fr}.metric{border-left:0;border-top:1px solid var(--line);padding:15px 0 0}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.photo{grid-column:span 3}.photo:nth-child(4),.photo:nth-child(5){grid-column:span 3}}
+@media(max-width:520px){.hero{margin-top:40px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.photo,.photo:nth-child(4),.photo:nth-child(5){grid-column:span 6}.photo img{height:210px}.section-head{display:block}.section-head p{margin-top:5px}}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:white;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.kpi .val{font-size:20px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--teal);margin-top:4px;line-height:1.45}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:white;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.seg-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg-label{font-size:12px;color:var(--muted);font-weight:600;margin-right:4px}
+.seg-btn{border:1px solid var(--line);background:#f8faf9;color:var(--ink);padding:6px 12px;border-radius:999px;font:inherit;font-size:12px;cursor:pointer;transition:.15s}
+.seg-btn:hover{border-color:var(--teal);background:#eef7f5}
+.seg-btn.active{background:var(--navy);color:white;border-color:var(--navy)}
+.chk-group{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;color:var(--ink)}
+.chk-group label{display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.btn-outline{border:1px solid var(--blue);background:white;color:var(--blue);padding:6px 13px;border-radius:999px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:.15s}
+.btn-outline:hover{background:#eef6f8}
+.table-wrap{background:white;border:1px solid var(--line);border-radius:16px;overflow-x:auto;box-shadow:0 8px 24px #102b3f07}
+.data-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:960px;font-variant-numeric:tabular-nums}
+.data-table th{background:#f0f6f6;color:var(--navy);font-weight:700;text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.data-table td{padding:9px 10px;border-bottom:1px solid #ecf1f2;vertical-align:top}
+.data-table tbody tr:hover{background:#f7fbfb}
+.data-table tr.is-closure{background:#f2f9f7}
+.st-id{font-weight:700;color:var(--navy);white-space:nowrap}
+.cell-g{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:var(--ink);display:block}
+.cell-t{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+.cell-outlier{color:#9a5b13;font-weight:700;background:#fff4e2;padding:1px 5px;border-radius:5px;display:inline-block}
+.badge{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:999px;font-weight:600;margin-left:4px;vertical-align:middle}
+.badge-loop{background:#dff3ee;color:#176b5d}
+.badge-warn{background:#fff0d9;color:#9a5b13}
+.chart-card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;position:relative;box-shadow:0 8px 24px #102b3f06}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.chart-head h3{margin:0;font-size:18px;color:var(--navy)}
+.chart-head p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);align-items:center}
+.legend-item{display:flex;align-items:center;gap:6px}
+.swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+.svg-box{width:100%;overflow:hidden;position:relative}
+.svg-box svg{width:100%;height:auto;display:block}
+.hover-bar{margin-top:10px;padding:10px 14px;background:#f4f8f8;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;min-height:42px}
+.strip-wrap{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.strip-title{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.strip-bar{height:20px;border-radius:8px;border:1px solid var(--line);overflow:hidden;display:flex}
+.strip-seg{flex:1;position:relative;cursor:pointer;transition:transform .12s}
+.strip-seg:hover{filter:brightness(1.06)}
+.strip-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.kpi-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.kpi-grid{grid-template-columns:1fr}.chart-card{padding:16px}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="brand">FIELD LAB · GRAVITY MEASUREMENT</div><nav class="nav"><a href="#method">實驗方式</a><a href="#equipment">器材介紹</a><a href="#steps">操作流程</a><a href="#principle">原理</a><a href="#data">實驗數據</a><a href="#gravity-map">此地重力圖</a><a href="#photos">實驗照片</a><a href="#reflection">心得</a></nav></div>
+  <div class="hero"><div class="eyebrow">FIELD EXPERIMENT / 2026.12.02</div><h1>相對重力儀<br>實驗紀錄</h1><p>透過現地量測，認識相對重力儀的操作方式，以及重力隨時間與測站位置產生的微小變化。</p><div class="hero-tags"><span class="tag">相對重力測量</span><span class="tag">迴圈式量測</span><span class="tag">現地觀測</span></div></div>
+</header>
+<main>
+  <div class="intro"><div><strong>這次實驗在做什麼？</strong><p>使用相對重力儀在測站進行量測，依照規劃的順序完成迴圈式觀測，並將每次讀值與時間、位置一併記錄。透過重複觀測，降低儀器漂移與時間變化對結果判讀的影響。</p></div><div class="metric"><b>核心概念｜相對比較</b><span>重點不只是讀取單一數值，而是比較不同測站或不同時刻的重力差異。</span></div></div>
+
+  <section id="method"><div class="section-head"><div><div class="kicker">01 / METHOD</div><h2>實驗方式</h2></div><p>以迴圈式測量建立可比較的觀測資料</p></div>
+    <div class="grid">
+      <article class="card"><div class="num">A · MEASURE</div><h3>定點觀測</h3><p>將相對重力儀安置於測站，待儀器讀值穩定後記錄觀測結果。</p></article>
+      <article class="card"><div class="num">B · LOOP</div><h3>迴圈式量測</h3><p>依序前往不同測站，完成一輪觀測後回到起始測站，形成閉合的測量迴圈。</p></article>
+      <article class="card"><div class="num">C · COMPARE</div><h3>資料比對</h3><p>比較起點前後讀值，檢查量測期間可能發生的時間變化或儀器漂移。</p></article>
+    </div>
+    <div class="callout"><b>為什麼要做迴圈？</b>重力會受到日月引潮力等因素影響而隨時間微幅變化；儀器本身也可能存在漂移。回到起始點再次量測，可以提供檢核依據，協助判斷整段觀測資料是否需要修正。</div>
+  </section>
+
+  <section id="equipment"><div class="section-head"><div><div class="kicker">02 / EQUIPMENT</div><h2>器材介紹</h2></div><p>依本次現場照片整理</p></div>
+    <div class="grid">
+      <article class="card"><div class="equipment-icon">▣</div><h3>相對重力儀</h3><p>本次主要量測設備，用來觀察不同位置之間的重力差異。操作時需依儀器規範安置並等待讀值穩定。</p></article>
+      <article class="card"><div class="equipment-icon">⌁</div><h3>測量紀錄表</h3><p>記錄測站名稱或編號、觀測時間、儀器讀值及必要備註，讓每筆資料都有可追溯的背景。</p></article>
+      <article class="card"><div class="equipment-icon">↔</div><h3>測站定位／輔助工具</h3><p>協助確認測站位置與量測順序。若使用尺具或其他定位工具，應依現場實際配置記錄。</p></article>
+    </div>
+  </section>
+
+  <section id="steps"><div class="section-head"><div><div class="kicker">03 / PROCEDURE</div><h2>操作流程</h2></div><p>從架設、讀值到資料檢核</p></div>
+    <div class="steps">
+      <article class="step"><div class="n">1</div><h3>確認測站</h3><p>辨認測站位置與觀測順序，確認地面穩定且適合架設。</p></article>
+      <article class="step"><div class="n">2</div><h3>安置儀器</h3><p>依照操作規範放置並調整儀器，避免碰撞或不必要的晃動。</p></article>
+      <article class="step"><div class="n">3</div><h3>等待並讀值</h3><p>待讀值穩定後，記錄數值、時間及測站資訊。</p></article>
+      <article class="step"><div class="n">4</div><h3>依序移站</h3><p>按照規劃路線完成其他測站觀測，維持一致的紀錄方式。</p></article>
+      <article class="step"><div class="n">5</div><h3>返回起點</h3><p>完成迴圈並再次觀測起始測站，作為資料品質檢核的依據。</p></article>
+    </div>
+    <div class="callout"><b>操作提醒：</b>盡量保持儀器安置穩定；每次讀值都要搭配時間與測站記錄。若發現讀值不穩或操作受到干擾，應在紀錄表中註明，而不是只留下數字。</div>
+  </section>
+
+  <section id="principle"><div class="section-head"><div><div class="kicker">04 / PRINCIPLE</div><h2>原理解釋</h2></div><p>理解「相對」與「時間變化」</p></div>
+    <div class="principle">
+      <article class="card"><h3>什麼是相對重力測量？</h3><p>相對重力儀主要量測重力的相對變化，而不是直接提供不需基準的絕對重力值。將不同測站的觀測結果與已知基準或起始測站比較，就能推求測站間的重力差異。</p><div class="formula">Δg = g₂ − g₁</div><p>其中 Δg 代表兩個測站之間的重力差；g₁、g₂ 分別代表兩測站的重力值。</p></article>
+      <article class="card"><h3>為什麼重力會隨時間改變？</h3><p>地球上的重力觀測會受到多種因素影響，其中日月對地球的引潮作用會造成固體地球與海水的潮汐變化，使測站重力出現週期性的微小改變。</p><p>此外，儀器漂移、地面震動、架設狀態與環境條件也可能影響觀測值，因此需要妥善記錄並進行必要的資料改正。</p></article>
+    </div>
+    <article class="card" style="margin-top:16px"><h3>迴圈式測量的概念</h3><div class="diagram"><span class="node">起始測站 A</span><span class="arrow">→</span><span class="node">測站 B</span><span class="arrow">→</span><span class="node">測站 C</span><span class="arrow">→</span><span class="node">返回 A</span></div><p>若回到 A 後的讀值與出發前不同，差異可能包含潮汐效應、儀器漂移或量測誤差。透過起點閉合差與時間資訊，可以進一步檢查資料並視課程要求進行改正。迴圈本身不會自動消除誤差，而是提供檢核與修正的條件。</p></article>
+  </section>
+
+  
+  <section id="data"><div class="section-head"><div><div class="kicker">05 / EXPERIMENT DATA</div><h2>實驗數據紀錄</h2></div><p>由現地測量紀錄表數位化整理（共 15 站次、75 筆量測，測線 0–26 m 每 2 m 一站）</p></div>
+    <div class="kpi-grid" id="kpi-grid"></div>
+    <div class="toolbar">
+      <div class="seg-group" role="group" aria-label="資料統計方式">
+        <span class="seg-label">統計基準：</span>
+        <button class="seg-btn active" data-mode="raw">標準平均（全部讀值）</button>
+        <button class="seg-btn" data-mode="median">中位數（抗離群值）</button>
+        <button class="seg-btn" data-mode="robust">排除 18m 偏高值 (.3961)</button>
+      </div>
+      <button class="btn-outline" id="btn-export-csv" type="button">匯出數位化 CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="data-table">
+        <thead>
+          <tr>
+            <th>測點 / 距離</th>
+            <th>第 1 次</th>
+            <th>第 2 次</th>
+            <th>第 3 次</th>
+            <th>第 4 次</th>
+            <th>第 5 次</th>
+            <th>代表讀值<br>(mGal)</th>
+            <th>標準差 σ<br>(mGal)</th>
+            <th>漂移修正<br>(mGal)</th>
+            <th>相對重力 Δg<br>(mGal)</th>
+            <th>備註 / 記錄者</th>
+          </tr>
+        </thead>
+        <tbody id="data-tbody"></tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <b>資料檢核說明：</b>表內已依修正後紀錄完整收錄 15 站次、75 筆讀值與時間戳記。其中 <b>測點 18 第 4 筆</b>為 <code>2446.3961</code>（略高於同站其餘 4 筆約 0.031 mGal），上方可切換「標準平均」、「中位數」或「排除 18m 偏高值」檢視其對局部剖面之影響。
+    </div>
+  </section>
+
+  <section id="gravity-map"><div class="section-head"><div><div class="kicker">06 / LOCAL GRAVITY</div><h2>此地重力分布與迴圈檢核圖</h2></div><p>依實測讀值繪製測線空間重力剖面與時間漂移閉合曲線</p></div>
+    <div class="toolbar">
+      <div class="seg-group" role="group" aria-label="縱軸物理量切換">
+        <span class="seg-label">剖面縱軸：</span>
+        <button class="seg-btn active" data-ymode="dg">此地相對重力 Δg (mGal)</button>
+        <button class="seg-btn" data-ymode="gobs">儀器觀測讀值 g (mGal)</button>
+      </div>
+      <div class="chk-group">
+        <label><input type="checkbox" id="chk-points" checked> 顯示 5 次單筆散點</label>
+        <label><input type="checkbox" id="chk-err" checked> 顯示 ±1σ 誤差棒</label>
+        <label><input type="checkbox" id="chk-trend" checked> 顯示線性趨勢線</label>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <div>
+          <h3 id="profile-title">此地重力空間剖面圖（測線 0 – 26 m）</h3>
+          <p id="profile-subtitle">經線性時間漂移／迴圈閉合差修正後，以起始測點 0 m 為零基準（Δg = g_corr − g₀）</p>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:#1d6078;border-radius:50%"></span>測站代表值</span>
+          <span class="legend-item"><span class="swatch" style="background:#3b9b91;border-radius:50%;opacity:.55"></span>單次量測散點</span>
+          <span class="legend-item"><span class="swatch" style="background:#d97724;border-radius:50%"></span>起點閉合回測 (0 m)</span>
+          <span class="legend-item"><span class="swatch" style="background:#102b3f;height:3px;width:16px"></span>線性趨勢</span>
+        </div>
+      </div>
+      <div class="svg-box"><svg id="svg-profile" viewBox="0 0 880 390" role="img" aria-label="此地重力空間剖面圖"></svg></div>
+      <div class="hover-bar" id="profile-hover">將滑鼠移至圖上測點或點擊下方色帶，可檢視各測站之觀測時間、儀器讀值、漂移修正量與相對重力 Δg。</div>
+      <div class="strip-wrap">
+        <div class="strip-title"><span><b>此地重力相對強弱色帶（0 m → 26 m）</b></span><span id="strip-range">高重力區（藍深） → 低重力區（淺青／暖橘）</span></div>
+        <div class="strip-bar" id="gravity-strip"></div>
+        <div class="strip-ticks" id="strip-ticks"></div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <div>
+          <h3>迴圈閉合與時間漂移檢核圖（01:53 – 03:27）</h3>
+          <p>依觀測先後順序繪製，虛線為起始測點 0 m 與返回測點 0 m 間之線性時間漂移基準線</p>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:#1d6078;border-radius:50%"></span>去程各測站 (0 → 26 m)</span>
+          <span class="legend-item"><span class="swatch" style="background:#d97724;border-radius:50%"></span>起點與閉合站 (0 m)</span>
+          <span class="legend-item"><span class="swatch" style="border-top:2px dashed #3b9b91;height:0;width:18px;background:none"></span>線性漂移基線</span>
+        </div>
+      </div>
+      <div class="svg-box"><svg id="svg-loop" viewBox="0 0 880 300" role="img" aria-label="迴圈閉合與時間漂移檢核圖"></svg></div>
+      <div class="callout" id="analysis-callout" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section id="photos"><div class="section-head"><div><div class="kicker">07 / FIELD PHOTOS</div><h2>實驗照片</h2></div><p>點選照片可放大檢視</p></div>
+    <div class="photos"><figure class="photo"><img loading="lazy" src="images/photo-1.jpg" alt="相對重力儀"><figcaption><b>相對重力儀</b><span>本次實驗使用的相對重力儀。儀器讀值可用來比較不同測站或不同時間的重力變化。</span></figcaption></figure>
+<figure class="photo"><img loading="lazy" src="images/photo-2.jpg" alt="儀器讀值與設定"><figcaption><b>儀器讀值與設定</b><span>量測前確認儀器狀態與顯示資訊，並依照現場操作規範進行讀值。</span></figcaption></figure>
+<figure class="photo"><img loading="lazy" src="images/photo-3.jpg" alt="測站周邊與位置確認"><figcaption><b>測站周邊與位置確認</b><span>量測時需留意測站位置與周遭環境，讓不同測點的紀錄具有可比較性。</span></figcaption></figure>
+<figure class="photo"><img loading="lazy" src="images/photo-4.jpg" alt="現場紀錄"><figcaption><b>現場紀錄</b><span>操作過程同步記錄測站、時間與讀值，避免事後無法確認資料所對應的量測位置。</span></figcaption></figure>
+<figure class="photo"><img loading="lazy" src="images/photo-5.jpg" alt="量測器材與紀錄表"><figcaption><b>量測器材與紀錄表</b><span>儀器、輔助器材及紀錄資料一起整理，方便檢查量測順序與資料完整性。</span></figcaption></figure></div>
+  </section>
+
+  <section id="reflection"><div class="section-head"><div><div class="kicker">08 / REFLECTION</div><h2>實驗心得</h2></div></div>
+    <div class="reflection"><h3>從讀取數值，到理解量測</h3><p>這次實驗讓我有機會實際接觸相對重力儀，並了解重力測量在實際操作上的流程。原本以為重力測量只需要將儀器架設好、讀取數值即可，但實際操作後才發現，測量過程中有許多需要注意的細節。</p><p>我覺得比較特別的地方是採用迴圈式的測量方式。由於重力會受到日月引潮力等因素影響而隨時間變化，因此不能單純將不同時間取得的讀值直接比較。透過回到起始測站再次量測，可以檢查觀測期間的變化，讓資料判讀更有依據。</p><p>此外，這次實驗也讓我體會到現地測量除了儀器操作之外，測站位置、架設穩定度、觀測時間與紀錄完整性都會影響成果。未來若有機會再次進行類似實驗，我會更加注意每個步驟的一致性，也會思考如何利用迴圈觀測檢查資料品質。</p></div>
+  </section>
+
+  <section id="check"><div class="section-head"><div><div class="kicker">QUICK CHECK</div><h2>小測驗</h2></div><p>確認是否掌握實驗重點</p></div>
+    <div class="quiz"><h3>為什麼相對重力測量常採用迴圈式觀測？</h3><div class="options" id="options"><button data-ok="0">A. 讓儀器不需要校正</button><button data-ok="1">B. 檢查量測期間的時間變化與儀器漂移</button><button data-ok="0">C. 讓每個測站的重力值都完全相同</button></div><div class="feedback" id="feedback" aria-live="polite">選擇一個答案看看。</div></div>
+  </section>
+</main>
+<footer>相對重力儀實驗紀錄 · 2026.12.02<br>依據本次實驗照片與課堂操作概念整理</footer>
+<script>
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{}));
+document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{const w=window.open('','_blank');if(w){w.document.write('<title>'+img.alt+'</title><img src="'+img.src+'" style="max-width:100%;height:auto;display:block;margin:auto">');w.document.close();}}));
+document.querySelectorAll('.options button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.options button').forEach(b=>b.classList.remove('correct','wrong'));const ok=btn.dataset.ok==='1';btn.classList.add(ok?'correct':'wrong');document.getElementById('feedback').textContent=ok?'答對了！迴圈觀測能提供起點閉合檢核，協助辨識時間變化與儀器漂移。':'再想想：觀測期間重力可能隨時間改變，儀器也可能產生漂移。';}));
+
+const GRAVITY_DATA = [
+  { id:'0 (起點)', dist:0, isClosure:false, times:['01:53:43','01:54:13','01:54:43','01:55:13','01:55:43'], vals:[2446.4696, 2446.4776, 2446.4840, 2446.4801, 2446.4757], outlierIdx:[], note:'郭炫佑', noteDetail:'' },
+  { id:'2', dist:2, isClosure:false, times:['01:59:59','02:00:29','02:00:59','02:01:29','02:01:59'], vals:[2446.4409, 2446.4406, 2446.4391, 2446.4374, 2446.4403], outlierIdx:[], note:'林恩羽', noteDetail:'' },
+  { id:'4', dist:4, isClosure:false, times:['02:05:46','02:06:16','02:06:46','02:07:16','02:07:46'], vals:[2446.4371, 2446.4356, 2446.4429, 2446.4447, 2446.4402], outlierIdx:[], note:'陳傳恩', noteDetail:'' },
+  { id:'6m', dist:6, isClosure:false, times:['02:11:29','02:11:59','02:12:29','02:12:59','02:13:29'], vals:[2446.4274, 2446.4249, 2446.4263, 2446.4272, 2446.4325], outlierIdx:[], note:'莊易展', noteDetail:'' },
+  { id:'8', dist:8, isClosure:false, times:['02:18:23','02:18:53','02:19:23','02:19:53','02:20:23'], vals:[2446.4163, 2446.4266, 2446.4231, 2446.4249, 2446.4251], outlierIdx:[], note:'劉宇浩', noteDetail:'' },
+  { id:'10', dist:10, isClosure:false, times:['02:24:23','02:24:53','02:25:23','02:25:53','02:26:23'], vals:[2446.4132, 2446.4195, 2446.4161, 2446.4223, 2446.4115], outlierIdx:[], note:'李玟誼', noteDetail:'' },
+  { id:'12', dist:12, isClosure:false, times:['02:31:20','02:31:50','02:32:20','02:32:50','02:33:20'], vals:[2446.4206, 2446.4077, 2446.4197, 2446.4101, 2446.4109], outlierIdx:[], note:'陳奕恩', noteDetail:'' },
+  { id:'14', dist:14, isClosure:false, times:['02:38:34','02:39:04','02:39:34','02:40:04','02:40:34'], vals:[2446.3934, 2446.3890, 2446.4087, 2446.3996, 2446.3913], outlierIdx:[], note:'林柏揚', noteDetail:'' },
+  { id:'16', dist:16, isClosure:false, times:['02:44:42','02:45:12','02:45:42','02:46:12','02:46:42'], vals:[2446.3823, 2446.3723, 2446.3773, 2446.3746, 2446.3822], outlierIdx:[], note:'劉玟志', noteDetail:'' },
+  { id:'18', dist:18, isClosure:false, times:['02:50:38','02:51:08','02:51:38','02:52:08','02:52:38'], vals:[2446.3606, 2446.3646, 2446.3675, 2446.3961, 2446.3664], outlierIdx:[3], note:'蕭筠安', noteDetail:'第4筆 .3961 略高 (+0.031)' },
+  { id:'20', dist:20, isClosure:false, times:['02:57:03','02:57:33','02:58:03','02:58:33','02:59:03'], vals:[2446.3445, 2446.3405, 2446.3402, 2446.3469, 2446.3440], outlierIdx:[], note:'劉得群', noteDetail:'' },
+  { id:'22', dist:22, isClosure:false, times:['03:02:40','03:03:10','03:03:40','03:04:10','03:04:40'], vals:[2446.3185, 2446.3095, 2446.3122, 2446.3300, 2446.3160], outlierIdx:[], note:'謝承璋', noteDetail:'' },
+  { id:'24', dist:24, isClosure:false, times:['03:09:35','03:10:05','03:10:35','03:11:05','03:11:35'], vals:[2446.3039, 2446.3037, 2446.3047, 2446.2996, 2446.3037], outlierIdx:[], note:'李承恩', noteDetail:'' },
+  { id:'26', dist:26, isClosure:false, times:['03:15:39','03:16:09','03:16:39','03:17:09','03:17:39'], vals:[2446.2985, 2446.2932, 2446.2979, 2446.3022, 2446.2950], outlierIdx:[], note:'呂俞潔', noteDetail:'' },
+  { id:'0 (閉合)', dist:0, isClosure:true, times:['03:25:22','03:25:52','03:26:22','03:26:52','03:27:22'], vals:[2446.4817, 2446.4802, 2446.4811, 2446.4829, 2446.4803], outlierIdx:[], note:'郭炫佑', noteDetail:'起點閉合觀測' }
+];
+
+let statMode = 'raw';
+let yMode = 'dg';
+
+function toMin(t){ const [h,m,s]=t.split(':').map(Number); return h*60+m+s/60; }
+function minToStr(m){ const tot=Math.round(m*60); const hh=String(Math.floor(tot/3600)).padStart(2,'0'); const mm=String(Math.floor((tot%3600)/60)).padStart(2,'0'); return hh+':'+mm; }
+function mean(a){ return a.reduce((s,v)=>s+v,0)/a.length; }
+function median(a){ const b=[...a].sort((x,y)=>x-y); const k=Math.floor(b.length/2); return b.length%2?b[k]:(b[k-1]+b[k])/2; }
+function stdev(a){ if(a.length<2) return 0; const m=mean(a); return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1)); }
+
+function computeProcessed(){
+  const rawStats = GRAVITY_DATA.map((row, idx)=>{
+    let used = row.vals;
+    if(statMode === 'robust' && row.outlierIdx.length){
+      used = row.vals.filter((_,i)=>!row.outlierIdx.includes(i));
+    }
+    const rep = statMode === 'median' ? median(row.vals) : mean(used);
+    const sd = stdev(statMode === 'robust' && row.outlierIdx.length ? used : row.vals);
+    const tMid = toMin(row.times[2]);
+    return { ...row, idx, used, rep, sd, tMid };
+  });
+  const start = rawStats[0];
+  const end = rawStats[rawStats.length-1];
+  const dtTotal = end.tMid - start.tMid;
+  const closure = end.rep - start.rep;
+  const rateHr = closure / (dtTotal / 60);
+  const processed = rawStats.map(s=>{
+    const drift = closure * ((s.tMid - start.tMid) / dtTotal);
+    const gCorr = s.rep - drift;
+    const dg = gCorr - start.rep;
+    return { ...s, drift, gCorr, dg };
+  });
+  return { processed, start, end, dtTotal, closure, rateHr };
+}
+
+function fmtSigned(v, dec=4){ return (v>=0?'+':'−') + Math.abs(v).toFixed(dec); }
+
+function renderKPIs(res){
+  const { processed, start, end, dtTotal, closure, rateHr } = res;
+  const minDg = Math.min(...processed.map(p=>p.dg));
+  const minSt = processed.find(p=>p.dg === minDg);
+  const modeLabel = statMode==='raw'?'標準平均':statMode==='median'?'中位數統計':'排除 18m 偏高值';
+  document.getElementById('kpi-grid').innerHTML = `
+    <div class="kpi"><div class="label">測線範圍與樣本數</div><div class="val">0 – 26 m</div><div class="sub">共 15 站次（含起點閉合）、75 筆讀值</div></div>
+    <div class="kpi"><div class="label">起點 → 閉合讀值 (${modeLabel})</div><div class="val">${start.rep.toFixed(4)}</div><div class="sub">回測 ${end.rep.toFixed(4)} mGal</div></div>
+    <div class="kpi"><div class="label">迴圈閉合差 / 漂移率</div><div class="val">${fmtSigned(closure)} mGal</div><div class="sub">歷時 ${dtTotal.toFixed(1)} 分鐘（${fmtSigned(rateHr)} mGal/hr）</div></div>
+    <div class="kpi"><div class="label">此地最大重力變化 (Δg)</div><div class="val">${fmtSigned(minDg)} mGal</div><div class="sub">出現在測點 ${minSt.id}（${minSt.dist} m）</div></div>
+  `;
+}
+
+function renderTable(res){
+  const tbody = document.getElementById('data-tbody');
+  tbody.innerHTML = res.processed.map(r=>{
+    const readingCells = r.vals.map((v,i)=>{
+      const isOut = r.outlierIdx.includes(i);
+      const cls = isOut ? 'cell-g cell-outlier' : 'cell-g';
+      const title = isOut ? ' title="手寫數值與同站其餘讀值差異較大"' : '';
+      return `<td><span class="${cls}"${title}>${v.toFixed(4)}</span><span class="cell-t">${r.times[i]}</span></td>`;
+    }).join('');
+    const badge = r.isClosure ? '<span class="badge badge-loop">閉合</span>' : '';
+    const noteWarn = r.noteDetail ? `<span class="badge badge-warn">${r.noteDetail}</span>` : '';
+    return `<tr class="${r.isClosure?'is-closure':''}">
+      <td class="st-id">${r.id}${badge}<div class="cell-t">${r.dist} m</div></td>
+      ${readingCells}
+      <td><b>${r.rep.toFixed(4)}</b></td>
+      <td>${r.sd.toFixed(4)}</td>
+      <td>${fmtSigned(r.drift)}</td>
+      <td><b>${fmtSigned(r.dg)}</b></td>
+      <td>${r.note}${noteWarn}</td>
+    </tr>`;
+  }).join('');
+}
+
+function linReg(pts){
+  const n = pts.length;
+  const mx = mean(pts.map(p=>p.x));
+  const my = mean(pts.map(p=>p.y));
+  let num=0, den=0;
+  pts.forEach(p=>{ num += (p.x-mx)*(p.y-my); den += (p.x-mx)**2; });
+  const slope = den ? num/den : 0;
+  const intercept = my - slope*mx;
+  return { slope, intercept };
+}
+
+function lerpColor(t){
+  // t=1 (highest gravity -> deep navy #102b3f), t=0.5 (teal #3b9b91), t=0 (lowest gravity -> warm amber #e89b48)
+  t = Math.max(0, Math.min(1, t));
+  const stops = [
+    [0.0, [232, 155, 72]],
+    [0.5, [59, 155, 145]],
+    [1.0, [16, 43, 63]]
+  ];
+  let c0=stops[0], c1=stops[2];
+  if(t < 0.5){ c0=stops[0]; c1=stops[1]; t=t/0.5; }
+  else { c0=stops[1]; c1=stops[2]; t=(t-0.5)/0.5; }
+  const rgb = [0,1,2].map(i=>Math.round(c0[1][i]+(c1[1][i]-c0[1][i])*t));
+  return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+}
+
+function renderProfileChart(res){
+  const svg = document.getElementById('svg-profile');
+  const showPts = document.getElementById('chk-points').checked;
+  const showErr = document.getElementById('chk-err').checked;
+  const showTrend = document.getElementById('chk-trend').checked;
+  const { processed } = res;
+  const outbound = processed.slice(0, -1); // 0 to 26 m
+  const closure = processed[processed.length-1];
+
+  const W=880, H=390, padL=74, padR=28, padT=26, padB=48;
+  const pw = W-padL-padR, ph = H-padT-padB;
+
+  const getYVal = r => yMode==='dg' ? r.dg : r.rep;
+  let allY = processed.map(getYVal);
+  if(showPts){
+    processed.forEach((r,idx)=>{
+      r.vals.forEach((v,i)=>{
+        if(statMode==='robust' && r.outlierIdx.includes(i)) return;
+        allY.push(yMode==='dg' ? (v - r.drift - processed[0].rep) : v);
+      });
+    });
+  }
+  if(showErr){
+    processed.forEach(r=>{ const y=getYVal(r); allY.push(y+r.sd, y-r.sd); });
+  }
+  let yMin = Math.min(...allY), yMax = Math.max(...allY);
+  const span = Math.max(0.02, yMax - yMin);
+  yMin -= span * 0.12;
+  yMax += span * 0.12;
+
+  const xPx = d => padL + (d/26)*pw;
+  const yPx = y => padT + ((yMax - y)/(yMax - yMin))*ph;
+
+  // Nice gridlines
+  const yTicks = 6;
+  let gridSvg = '';
+  for(let i=0;i<=yTicks;i++){
+    const yv = yMin + (yMax-yMin)*(i/yTicks);
+    const yp = yPx(yv);
+    gridSvg += `<line x1="${padL}" y1="${yp.toFixed(1)}" x2="${W-padR}" y2="${yp.toFixed(1)}" stroke="#e6eded" stroke-width="1"/>`;
+    gridSvg += `<text x="${padL-10}" y="${(yp+4).toFixed(1)}" text-anchor="end" font-size="11.5" fill="#667783">${yv.toFixed(3)}</text>`;
+  }
+  if(yMode==='dg' && 0 >= yMin && 0 <= yMax){
+    const y0 = yPx(0);
+    gridSvg += `<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W-padR}" y2="${y0.toFixed(1)}" stroke="#9ab0b5" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+  }
+  for(let d=0; d<=26; d+=2){
+    const xp = xPx(d);
+    gridSvg += `<line x1="${xp.toFixed(1)}" y1="${padT}" x2="${xp.toFixed(1)}" y2="${H-padB}" stroke="#f2f6f6" stroke-width="1"/>`;
+    gridSvg += `<text x="${xp.toFixed(1)}" y="${H-padB+18}" text-anchor="middle" font-size="11.5" fill="#667783">${d} m</text>`;
+  }
+
+  // Axis labels
+  gridSvg += `<text x="${padL+pw/2}" y="${H-8}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#20313d">測線位置距離 (m)</text>`;
+  const yLabel = yMode==='dg' ? '相對重力 Δg (mGal)' : '儀器觀測讀值 g (mGal)';
+  gridSvg += `<text transform="translate(18,${padT+ph/2}) rotate(-90)" text-anchor="middle" font-size="12.5" font-weight="600" fill="#20313d">${yLabel}</text>`;
+
+  // Area & line for outbound
+  const linePts = outbound.map(r => `${xPx(r.dist).toFixed(1)},${yPx(getYVal(r)).toFixed(1)}`).join(' ');
+  const baseLineY = yMode==='dg' ? yPx(Math.min(0, yMax)) : yPx(yMin);
+  const areaPts = `${xPx(0).toFixed(1)},${baseLineY.toFixed(1)} ` + linePts + ` ${xPx(26).toFixed(1)},${baseLineY.toFixed(1)}`;
+  let bodySvg = `<polygon points="${areaPts}" fill="url(#gravGrad)" opacity="0.22"/>`;
+
+  // Linear trend
+  const reg = linReg(outbound.map(r=>({x:r.dist, y:getYVal(r)})));
+  if(showTrend){
+    const tx1=0, ty1=reg.intercept, tx2=26, ty2=reg.slope*26+reg.intercept;
+    bodySvg += `<line x1="${xPx(tx1).toFixed(1)}" y1="${yPx(ty1).toFixed(1)}" x2="${xPx(tx2).toFixed(1)}" y2="${yPx(ty2).toFixed(1)}" stroke="#102b3f" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.75"/>`;
+    bodySvg += `<text x="${W-padR-6}" y="${padT+18}" text-anchor="end" font-size="11.5" fill="#102b3f" font-weight="600">線性梯度：${fmtSigned(reg.slope,4)} mGal/m</text>`;
+  }
+
+  bodySvg += `<polyline points="${linePts}" fill="none" stroke="#1d6078" stroke-width="2.6" stroke-linejoin="round"/>`;
+
+  // Scatter points
+  if(showPts){
+    processed.forEach((r,idx)=>{
+      r.vals.forEach((v,i)=>{
+        if(statMode==='robust' && r.outlierIdx.includes(i)) return;
+        const yv = yMode==='dg' ? (v - r.drift - processed[0].rep) : v;
+        const dx = (i-2)*2.2;
+        bodySvg += `<circle cx="${(xPx(r.dist)+dx).toFixed(1)}" cy="${yPx(yv).toFixed(1)}" r="2.8" fill="${r.isClosure?'#d97724':'#3b9b91'}" opacity="0.52"/>`;
+      });
+    });
+  }
+
+  // Error bars & main points
+  processed.forEach((r,idx)=>{
+    const xp = xPx(r.dist) + (r.isClosure ? 4 : 0);
+    const yp = yPx(getYVal(r));
+    if(showErr && r.sd > 0){
+      const yTop = yPx(getYVal(r)+r.sd), yBot = yPx(getYVal(r)-r.sd);
+      const col = r.isClosure ? '#d97724' : '#1d6078';
+      bodySvg += `<line x1="${xp.toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${xp.toFixed(1)}" y2="${yBot.toFixed(1)}" stroke="${col}" stroke-width="1.4" opacity="0.75"/>`;
+      bodySvg += `<line x1="${(xp-4).toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${(xp+4).toFixed(1)}" y2="${yTop.toFixed(1)}" stroke="${col}" stroke-width="1.4" opacity="0.75"/>`;
+      bodySvg += `<line x1="${(xp-4).toFixed(1)}" y1="${yBot.toFixed(1)}" x2="${(xp+4).toFixed(1)}" y2="${yBot.toFixed(1)}" stroke="${col}" stroke-width="1.4" opacity="0.75"/>`;
+    }
+    const fill = r.isClosure ? '#d97724' : '#1d6078';
+    const rad = r.isClosure ? 5.5 : 5;
+    bodySvg += `<circle class="pt-hit" data-idx="${idx}" cx="${xp.toFixed(1)}" cy="${yp.toFixed(1)}" r="${rad}" fill="${fill}" stroke="white" stroke-width="1.8" style="cursor:pointer"/>`;
+    bodySvg += `<circle class="pt-hit" data-idx="${idx}" cx="${xp.toFixed(1)}" cy="${yp.toFixed(1)}" r="13" fill="transparent" style="cursor:pointer"/>`;
+  });
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="gravGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1d6078"/>
+        <stop offset="100%" stop-color="#3b9b91" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#fbfdfd" stroke="#dce5e7"/>
+    ${gridSvg}
+    ${bodySvg}
+  `;
+
+  document.getElementById('profile-title').textContent = yMode==='dg'
+    ? '此地重力空間剖面圖（測線 0 – 26 m，漂移修正後 Δg）'
+    : '此地儀器觀測讀值剖面圖（測線 0 – 26 m，g_obs）';
+  document.getElementById('profile-subtitle').textContent = yMode==='dg'
+    ? '以起始測點 0 m 為零基準（Δg = g_corr − g₀），負值表示相較起點重力較低'
+    : '直接顯示相對重力儀在各測點之讀值（約 2446.29–2446.49 mGal）與 ±1σ 離散程度';
+
+  // Spatial strip
+  const dgs = outbound.map(r=>r.dg);
+  const dgMin = Math.min(...dgs), dgMax = Math.max(...dgs);
+  const stripEl = document.getElementById('gravity-strip');
+  const ticksEl = document.getElementById('strip-ticks');
+  stripEl.innerHTML = outbound.map((r,idx)=>{
+    const t = dgMax===dgMin ? 0.5 : (r.dg - dgMin)/(dgMax - dgMin);
+    return `<div class="strip-seg" data-idx="${idx}" style="background:${lerpColor(t)}" title="測點 ${r.id} (${r.dist} m): Δg = ${fmtSigned(r.dg)} mGal"></div>`;
+  }).join('');
+  ticksEl.innerHTML = outbound.map(r=>`<span>${r.dist}m</span>`).join('');
+
+  const showHover = idx => {
+    const r = processed[idx];
+    document.getElementById('profile-hover').innerHTML = `
+      <span><b>測點 ${r.id}</b>（${r.dist} m · ${r.times[0]}–${r.times[4]}）</span>
+      <span>代表讀值：<b>${r.rep.toFixed(4)} mGal</b>（σ = ${r.sd.toFixed(4)}）</span>
+      <span>漂移修正：<b>${fmtSigned(r.drift)} mGal</b></span>
+      <span>相對重力 Δg：<b>${fmtSigned(r.dg)} mGal</b></span>
+      <span>記錄：${r.note}</span>
+    `;
+  };
+  svg.querySelectorAll('.pt-hit').forEach(el=>{
+    el.addEventListener('mouseenter',()=>showHover(+el.dataset.idx));
+    el.addEventListener('click',()=>showHover(+el.dataset.idx));
+  });
+  stripEl.querySelectorAll('.strip-seg').forEach(el=>{
+    el.addEventListener('mouseenter',()=>showHover(+el.dataset.idx));
+    el.addEventListener('click',()=>showHover(+el.dataset.idx));
+  });
+}
+
+function renderLoopChart(res){
+  const svg = document.getElementById('svg-loop');
+  const { processed, start, end, dtTotal, closure, rateHr } = res;
+  const W=880, H=300, padL=74, padR=28, padT=24, padB=46;
+  const pw = W-padL-padR, ph = H-padT-padB;
+
+  const tMin = start.tMid - 3;
+  const tMax = end.tMid + 3;
+  const ys = processed.map(p=>p.rep);
+  let yMin = Math.min(...ys), yMax = Math.max(...ys);
+  const sp = Math.max(0.02, yMax-yMin);
+  yMin -= sp*0.14; yMax += sp*0.14;
+
+  const xPx = t => padL + ((t-tMin)/(tMax-tMin))*pw;
+  const yPx = y => padT + ((yMax-y)/(yMax-yMin))*ph;
+
+  let grid='';
+  for(let i=0;i<=5;i++){
+    const yv = yMin + (yMax-yMin)*(i/5);
+    const yp = yPx(yv);
+    grid += `<line x1="${padL}" y1="${yp.toFixed(1)}" x2="${W-padR}" y2="${yp.toFixed(1)}" stroke="#e6eded" stroke-width="1"/>`;
+    grid += `<text x="${padL-10}" y="${(yp+4).toFixed(1)}" text-anchor="end" font-size="11.5" fill="#667783">${yv.toFixed(3)}</text>`;
+  }
+  for(let tm=120; tm<=210; tm+=15){
+    if(tm < tMin || tm > tMax) continue;
+    const xp = xPx(tm);
+    grid += `<line x1="${xp.toFixed(1)}" y1="${padT}" x2="${xp.toFixed(1)}" y2="${H-padB}" stroke="#f2f6f6" stroke-width="1"/>`;
+    grid += `<text x="${xp.toFixed(1)}" y="${H-padB+18}" text-anchor="middle" font-size="11.5" fill="#667783">${minToStr(tm)}</text>`;
+  }
+  grid += `<text x="${padL+pw/2}" y="${H-8}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#20313d">觀測時間 (HH:MM)</text>`;
+  grid += `<text transform="translate(18,${padT+ph/2}) rotate(-90)" text-anchor="middle" font-size="12.5" font-weight="600" fill="#20313d">儀器讀值 g (mGal)</text>`;
+
+  // Drift baseline
+  let body = `<line x1="${xPx(start.tMid).toFixed(1)}" y1="${yPx(start.rep).toFixed(1)}" x2="${xPx(end.tMid).toFixed(1)}" y2="${yPx(end.rep).toFixed(1)}" stroke="#3b9b91" stroke-width="2" stroke-dasharray="6 4"/>`;
+  const pathPts = processed.map(r=>`${xPx(r.tMid).toFixed(1)},${yPx(r.rep).toFixed(1)}`).join(' ');
+  body += `<polyline points="${pathPts}" fill="none" stroke="#1d6078" stroke-width="2.3"/>`;
+
+  processed.forEach((r,idx)=>{
+    const xp = xPx(r.tMid), yp = yPx(r.rep);
+    const isEnd = idx===0 || r.isClosure;
+    body += `<circle cx="${xp.toFixed(1)}" cy="${yp.toFixed(1)}" r="${isEnd?5.5:4.4}" fill="${isEnd?'#d97724':'#1d6078'}" stroke="white" stroke-width="1.6"/>`;
+    const labelY = isEnd ? yp - 10 : (idx%2===0 ? yp - 9 : yp + 15);
+    body += `<text x="${xp.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#475b66">${r.id.replace(' (起點)','0起').replace(' (閉合)','0閉')}</text>`;
+  });
+
+  svg.innerHTML = `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#fbfdfd" stroke="#dce5e7"/>${grid}${body}`;
+
+  const lastOut = processed[processed.length-2];
+  const grad = linReg(processed.slice(0,-1).map(p=>({x:p.dist,y:p.dg}))).slope;
+  document.getElementById('analysis-callout').innerHTML = `
+    <b>成果判讀：</b>從起始測點 <code>0 m</code> 往 <code>26 m</code> 移動，經線性時間漂移修正後，此地相對重力呈現穩定遞減趨勢，總變化量達 <b>${fmtSigned(lastOut.dg)} mGal</b>（平均梯度約 <b>${fmtSigned(grad,4)} mGal/m</b>）。於 <code>${dtTotal.toFixed(1)}</code> 分鐘後回到起點 <code>0 m</code> 閉合量測，閉合差為 <b>${fmtSigned(closure)} mGal</b>（相當於 <b>${fmtSigned(rateHr)} mGal/hr</b>），顯示本次現地觀測之時間漂移與潮汐影響極小、資料品質穩定；沿測線之重力遞減可能反映測線高程微幅上升（依自由空氣梯度約 −0.3086 mGal/m 換算，約對應 0.6 m 高度差）或周邊地形／地下質量分布變化。
+  `;
+}
+
+function renderAll(){
+  const res = computeProcessed();
+  renderKPIs(res);
+  renderTable(res);
+  renderProfileChart(res);
+  renderLoopChart(res);
+}
+
+document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  statMode = btn.dataset.mode;
+  renderAll();
+}));
+
+document.querySelectorAll('[data-ymode]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-ymode]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  yMode = btn.dataset.ymode;
+  renderAll();
+}));
+
+['chk-points','chk-err','chk-trend'].forEach(id=>document.getElementById(id).addEventListener('change',()=>renderAll()));
+
+document.getElementById('btn-export-csv').addEventListener('click',()=>{
+  const res = computeProcessed();
+  const header = ['站名','距離(m)','讀值1','時間1','讀值2','時間2','讀值3','時間3','讀值4','時間4','讀值5','時間5','代表讀值(mGal)','標準差(mGal)','漂移修正(mGal)','相對重力Δg(mGal)','備註'];
+  const lines = [header.join(',')];
+  res.processed.forEach(r=>{
+    const pairs = r.vals.flatMap((v,i)=>[v.toFixed(4), r.times[i]]);
+    lines.push([r.id, r.dist, ...pairs, r.rep.toFixed(4), r.sd.toFixed(4), r.drift.toFixed(4), r.dg.toFixed(4), r.note + (r.noteDetail?'('+r.noteDetail+')':'')].join(','));
+  });
+  const blob = new Blob(['\uFEFF'+lines.join('\n')], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'relative_gravimeter_data.csv';
+  a.click();
+});
+
+renderAll();
+
+</script>
+</body></html>
